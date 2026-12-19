@@ -1,0 +1,19 @@
+{
+  "name": "playwright-typescript-browser",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A TypeScript Playwright project for browser automation.",
+  "scripts": {
+    "build": "tsc",
+    "start": "npm run build && node dist/automation.js",
+    "debug": "npm run build && node dist/automation.js",
+    "install:browsers": "playwright install",
+    "codegen": "playwright codegen",
+    "clean": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"if (Test-Path dist) { Remove-Item -Recurse -Force dist }\""
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.1",
+    "playwright": "^1.61.1",
+    "typescript": "^5.8.3"
+  }
+}
