@@ -44,6 +44,30 @@ export const PATTERNS: Record<string, WinPattern> = {
     name: 'Corners — all 4 corner cells',
     lines: [[[0, 0], [0, 4], [4, 0], [4, 4]]],
   },
+  square: {
+    name: 'Small Square — 8 cells around the free space',
+    lines: [[[1, 1], [1, 2], [1, 3], [2, 1], [2, 3], [3, 1], [3, 2], [3, 3]]],
+  },
+  frame: {
+    name: 'Outer Ring — all 16 border cells',
+    lines: [merge(row(0), row(4), col(0), col(4))],
+  },
+  stamp: {
+    name: 'Postage Stamp — any 2×2 corner block',
+    lines: [
+      [[0, 0], [0, 1], [1, 0], [1, 1]],
+      [[0, 3], [0, 4], [1, 3], [1, 4]],
+      [[3, 0], [3, 1], [4, 0], [4, 1]],
+      [[3, 3], [3, 4], [4, 3], [4, 4]],
+    ],
+  },
+  topstamp: {
+    name: 'Top Postage Stamp — either top 2×2 corner block',
+    lines: [
+      [[0, 0], [0, 1], [1, 0], [1, 1]],
+      [[0, 3], [0, 4], [1, 3], [1, 4]],
+    ],
+  },
   blackout: {
     name: 'Blackout — every cell',
     lines: [[0, 1, 2, 3, 4].flatMap(r => [0, 1, 2, 3, 4].map(c => [r, c] as Position))],

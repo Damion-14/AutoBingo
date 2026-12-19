@@ -155,6 +155,7 @@ async function main() {
   }
 
   const called = new Set<string>();
+  let continueAfterWin = false;
   console.log('Enter called numbers one by one. Type "q" to quit.\n');
 
   while (true) {
@@ -197,11 +198,16 @@ async function main() {
         await openAndMarkWinner(card, session.calledValues);
       }
 
-      const cont = await ask('Continue calling? (y/n): ');
-      console.log();
-      if (cont.toLowerCase() !== 'y') {
-        console.log('Game ended.');
-        break;
+      if (!continueAfterWin) {
+        const cont = await ask('Continue calling? (y/n): ');
+        console.log();
+        if (cont.toLowerCase() !== 'y') {
+          console.log('Game ended.');
+          break;
+        }
+
+        continueAfterWin = true;
+        console.log('New winning cards will open automatically. Type "q" to quit.\n');
       }
     }
   }
